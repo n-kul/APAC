@@ -1,26 +1,31 @@
 # APAC Interface Control Document (ICD)
 
-**Status:** Draft. Connector pinouts are intentionally unassigned until confirmed against the schematic.
+**Status:** Draft. This ICD controls interfaces on the APAC controller module. It does not define the complete CubeSat/CanSat platform interfaces.
 
-## Purpose
-This is the authoritative record for electrical, logical and mechanical interfaces between the APAC carrier PCB, RP2040 Zero and external modules.
+## 1. Purpose and boundary
 
-## Interface register
+Record electrical, logical and mechanical interfaces between the APAC carrier PCB, RP2040 Zero, onboard sensors and any host-platform/approved expansion connection.
+
+GNSS, telemetry, payload and platform storage are not assigned to APAC connectors unless the schematic and a reviewed interface decision explicitly allocate them.
+
+## 2. APAC interface register
+
 | ID | Endpoint | Planned interface | State |
 |---|---|---|---|
 | IF-001 | RP2040 Zero to BMP280 | Onboard connection; bus TBD | Confirm from schematic |
 | IF-002 | RP2040 Zero to MPU6050 | Onboard connection; bus TBD | Confirm from schematic |
-| IF-003 | External GNSS | JST-XH connector; pinout TBD | Open |
-| IF-004 | External radio | JST-XH connector; pinout TBD | Open |
-| IF-005 | External storage | JST-XH connector; pinout TBD | Open |
+| IF-003 | APAC host/expansion connector 1 | JST-XH vertical header; function/pinout TBD | Open |
+| IF-004 | APAC host/expansion connector 2 | JST-XH vertical header; function/pinout TBD | Open |
+| IF-005 | APAC host/expansion connector 3 | JST-XH vertical header; function/pinout TBD | Open |
 | IF-006 | Programming/debug | RP2040 Zero USB/debug pins as applicable | Confirm exact variant |
-| IF-007 | Input power | Connector and pinout TBD | Open |
+| IF-007 | APAC module input power | Connector and pinout TBD | Open |
 
-Current PCB renders show three external connector positions. Their assignments must be confirmed from the schematic, not inferred from appearance or pin count.
+Current PCB renders show three external connector positions. Their assignments must be derived from the schematic and approved APAC requirements, not guessed from the connector count or from a presumed GNSS/radio/storage architecture.
 
-## Connector definition template
+## 3. Connector definition template
+
 ### J___ / IF-___
-- Function/module:
+- Function and boundary (APAC input, APAC output, host data, control, etc.):
 - PCB connector manufacturer, series and exact part number:
 - Mating housing and terminal part numbers:
 - Pitch / pin count / orientation:
@@ -28,6 +33,7 @@ Current PCB renders show three external connector positions. Their assignments m
 - Voltage domain / current budget:
 - Signal protocol, direction and timing:
 - Cable/wire specification and mechanical retention:
+- Host-side assumptions and constraints:
 
 | Pin | Signal | Direction from APAC view | Voltage/domain | Notes |
 |---:|---|---|---|---|
@@ -37,10 +43,16 @@ Current PCB renders show three external connector positions. Their assignments m
 | 4 | TBD | TBD | TBD | |
 | 5 | TBD | TBD | TBD | |
 
-Adjust the table to actual connector pin count.
+Adjust to actual connector pin count.
 
-## Electrical/interface rules
-Record direction, voltage, current, power/ground/signal classification, logic limits and bus settings. Document I2C pull-ups/address, SPI mode/frequency, UART baud/levels and interrupt/reset behaviour. Verify connector pin numbering against manufacturer drawings and the actual footprint. Identify unused pins explicitly.
+## 4. Electrical/interface rules
 
-## Change control
-Any connector, pinout, voltage, bus or mating-part change requires an ICD update, schematic/PCB review, firmware impact assessment, connected-module compatibility check and verification update. Record significant decisions in the decision log.
+Record direction, voltage, current, power/ground/signal classification, logic limits and bus settings. Document I2C pull-ups/address, SPI mode/frequency, UART baud/levels and interrupt/reset behaviour. Verify connector pin numbering against manufacturer drawings and the actual footprint. Identify unused pins explicitly. Define power sequencing and fault behaviour where relevant.
+
+## 5. Host-platform interface allocation
+
+When a CubeSat or CanSat host is selected, create a host interface allocation that maps each host subsystem to APAC signals without silently expanding APAC's product scope. The host design must verify compatibility, timing, electrical limits and end-to-end data behaviour.
+
+## 6. Change control
+
+Any connector, pinout, voltage, bus or mating-part change requires an ICD update, schematic/PCB review, firmware impact assessment, connected-host compatibility check and verification update. Record significant decisions in the decision log.
