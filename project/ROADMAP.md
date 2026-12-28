@@ -1,34 +1,35 @@
-# APAC Development Roadmap
+# APAC Controller-Module Development Roadmap
 
-**Status:** Initial planning baseline. Dates and owners remain TBD rather than invented.
+**Status:** Initial planning baseline. Dates and owners remain TBD rather than invented. This roadmap is for APAC itself, not for a complete CubeSat/CanSat.
 
-## Phase 0 — Definition and planning
-- [ ] Confirm mission/use cases and operating envelope.
-- [ ] Identify stakeholders, constraints and out-of-scope functions.
+## Phase 0 — APAC definition and planning
+- [ ] Confirm controller-module functions and non-functions.
+- [ ] Record intended host contexts without selecting CubeSat or CanSat prematurely.
+- [ ] Identify APAC constraints and operating envelope.
 - [ ] Assign engineering responsibilities.
-- [ ] Review initial risk register.
+- [ ] Review initial APAC risk register.
 
 ## Phase 1 — Requirements and PDR
-- [ ] Review/baseline system requirements.
+- [ ] Review/baseline APAC requirements.
 - [ ] Confirm exact RP2040 Zero variant.
-- [ ] Complete architecture and pin allocation.
-- [ ] Assign every connector function and pinout.
-- [ ] Define power tree and current budget.
-- [ ] Define sampling, timestamps and data requirements.
+- [ ] Complete internal architecture and pin allocation.
+- [ ] Assign actual functions to all APAC connectors.
+- [ ] Define APAC input power, regulation and current budget.
+- [ ] Define onboard sensor sampling, timestamps and data outputs.
 - [ ] Define verification methods and acceptance criteria.
-- [ ] Conduct PDR and record actions.
+- [ ] Conduct APAC PDR and record actions.
 
 ## Phase 2 — Detailed design and procurement
-- [ ] Complete schematic/ERC review.
+- [ ] Complete APAC schematic/ERC review.
 - [ ] Complete PCB layout/DRC review.
-- [ ] Verify footprints and mating parts.
+- [ ] Verify footprints and mating connector parts.
 - [ ] Review sensor placement and mechanical constraints.
-- [ ] Complete controlled BOM and sourcing.
+- [ ] Complete APAC BOM and sourcing.
 - [ ] Review power, signal integrity and protection.
-- [ ] Release design for fabrication.
+- [ ] Release APAC design for fabrication.
 
 ## Phase 3 — Manufacturing and bring-up
-- [ ] Fabricate and inspect PCB.
+- [ ] Fabricate and inspect APAC PCB.
 - [ ] Assemble core components.
 - [ ] Perform unpowered continuity/short checks.
 - [ ] Perform current-limited power-on checks.
@@ -36,36 +37,44 @@
 - [ ] Verify BMP280 and MPU6050 communication.
 - [ ] Record bring-up evidence and anomalies.
 
-## Phase 4 — Subsystem verification
-- [ ] Verify power subsystem.
+## Phase 4 — APAC verification
+- [ ] Verify local power subsystem.
 - [ ] Verify pressure sensing.
 - [ ] Verify inertial sensing and axis mapping.
-- [ ] Verify each external interface independently.
-- [ ] Verify fault detection and recovery behaviour.
-- [ ] Verify data handling/storage when implemented.
+- [ ] Verify each APAC host/expansion interface independently.
+- [ ] Verify local fault detection and response.
+- [ ] Verify controller data output and firmware behaviour.
 
-## Phase 5 — System integration
-- [ ] Integrate external modules incrementally.
+## Phase 5 — APAC module integration
+- [ ] Integrate APAC hardware and firmware.
 - [ ] Verify timing, bus sharing and resource use.
-- [ ] Verify end-to-end data path.
-- [ ] Run integrated fault/endurance tests.
+- [ ] Verify defined host-interface data path using test fixtures.
+- [ ] Run module-level fault/endurance tests.
 - [ ] Update traceability and risk register.
 
-## Phase 6 — CDR preparation
-- [ ] Close or disposition requirements.
-- [ ] Assemble verification evidence.
-- [ ] Freeze hardware/firmware configuration.
+## Phase 6 — APAC CDR preparation
+- [ ] Close or disposition APAC requirements.
+- [ ] Assemble APAC verification evidence.
+- [ ] Freeze APAC hardware/firmware configuration.
 - [ ] Review residual risks and deviations.
-- [ ] Release documentation/manufacturing package.
-- [ ] Conduct CDR readiness review.
+- [ ] Release APAC documentation/manufacturing package.
+- [ ] Conduct APAC CDR readiness review.
 
-## Milestones
+## Future host-platform activity (separate project scope)
+- [ ] Decide CubeSat or CanSat direction.
+- [ ] Define mission and platform-level requirements.
+- [ ] Allocate GNSS, telemetry, payload, storage, power and other functions to platform subsystems.
+- [ ] Define host-to-APAC interfaces.
+- [ ] Create platform-level architecture, BOM, risk register and verification plan.
+- [ ] Verify APAC in the selected host configuration.
+
+## APAC milestones
 | Milestone | Target | Actual | Owner | Exit evidence | State |
 |---|---|---|---|---|---|
-| Project definition review | TBD | | TBD | Scope and constraints reviewed | Not started |
-| PDR | TBD | | TBD | Review minutes/action closure | Not started |
-| Manufacturing release | TBD | | TBD | Reviewed fabrication package | Not started |
+| APAC definition review | TBD | | TBD | Scope and constraints reviewed | Not started |
+| APAC PDR | TBD | | TBD | Review minutes/action closure | Not started |
+| APAC manufacturing release | TBD | | TBD | Reviewed fabrication package | Not started |
 | First board bring-up | TBD | | TBD | Bring-up report | Not started |
-| Subsystem verification | TBD | | TBD | Test evidence | Not started |
-| Integration review | TBD | | TBD | Integration report | Not started |
-| CDR readiness | TBD | | TBD | CDR evidence pack | Not started |
+| APAC verification complete | TBD | | TBD | Test evidence | Not started |
+| APAC integration review | TBD | | TBD | Integration report | Not started |
+| APAC CDR readiness | TBD | | TBD | CDR evidence pack | Not started |
